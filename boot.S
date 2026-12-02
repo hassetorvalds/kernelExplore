@@ -22,6 +22,9 @@ _start:
     j 1b
 2:
 
+    la t0, trap_entry
+    csrw mtvec, t0
+
     # 4. 跳转到 C 世界的入口
     call kmain
 
