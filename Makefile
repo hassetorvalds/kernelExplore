@@ -5,7 +5,7 @@ LD      := $(CROSS)ld
 QEMU    := qemu-system-riscv64
 
 CFLAGS  := -mcmodel=medany -ffreestanding -fno-stack-protector -Wall -Wextra
-OBJS    := boot.o trap_entry.o trap.o kmain.o
+OBJS    := boot.o trap_entry.o trap.o kmain.o timer.o
 
 kernel.elf: $(OBJS) linker.ld
 	$(LD) -T linker.ld -o $@ $(OBJS)
